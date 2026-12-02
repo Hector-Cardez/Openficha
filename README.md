@@ -48,7 +48,7 @@ The main page is the client sign-in. After the username and code, the client set
 
 Leave the root directory as `/`, then the start command `node server/server.js` serves `client/` and `server/` together. It listens on the `PORT` Railway provides.
 
-Set these on the service. Do not commit them.
+The live site needs the same keys. Set them on Railway and on the web host. Do not commit them.
 
 - `ADMIN_PASSWORD`
 - `ADMIN_SESSION_SECRET`

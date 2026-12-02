@@ -1,19 +1,22 @@
-import "./env"
-
 import { existsSync } from "node:fs"
 import { createServer, type Server } from "node:http"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-import cookieParser from "cookie-parser"
 import express from "express"
 
+import { createApp } from "./app"
 import { listAllApplications } from "./applications"
-import { registerApi } from "./api/index"
 import { syncLiveSpreadsheet } from "./spreadsheet"
 
 const serverDir = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(serverDir, "..")
+
+function clientDist() {
+  const nested = path.join(root, "client", "dist")
+  if (existsSync(path.join(nested, "index.html"))) return nested
+  return path.join(root, "dist")
+}
 
 function listenPort() {
   const raw = process.env.PORT
@@ -27,17 +30,13 @@ function listenPort() {
 
 async function start() {
   const port = listenPort()
-  const app = express()
-  app.set("trust proxy", 1)
-  app.use(express.json({ limit: "1mb" }))
-  app.use(cookieParser())
-  registerApi(app)
+  const app = createApp()
 
   const httpServer = createServer(app)
   const production = process.env.NODE_ENV === "production"
 
   if (production) {
-    const dist = path.join(root, "client", "dist")
+    const dist = clientDist()
     const indexHtml = path.join(dist, "index.html")
     if (!existsSync(indexHtml)) {
       throw new Error(
