@@ -190,6 +190,11 @@ export function ClientPage() {
           </Button>
         </div>
         <div className="space-y-2">
+          <Label htmlFor="public-form">Where to send applicants / Dónde enviar a las personas</Label>
+          <Input id="public-form" className="h-11 bg-white" readOnly value={`${window.location.origin}/${name}/form`} />
+          <p className="text-xs text-ink/60">This address opens their form. It does not ask for the code.</p>
+        </div>
+        <div className="space-y-2">
           <Label htmlFor="spreadsheet-link">Spreadsheet link / Enlace de la hoja</Label>
           <Input
             id="spreadsheet-link"
