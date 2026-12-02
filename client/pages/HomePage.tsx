@@ -1,13 +1,96 @@
-import { ApplicationForm } from "@/components/application-form"
+import { useEffect, useState } from "react"
+import { Link, useNavigate } from "react-router-dom"
+
 import { BrandHeader } from "@/components/brand-header"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+
+type Desk = { username?: string }
 
 export function HomePage() {
+  const navigate = useNavigate()
+  const [username, setUsername] = useState("")
+  const [code, setCode] = useState("")
+  const [error, setError] = useState("")
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    void (async () => {
+      const desk = await fetch("/api/client-desk")
+      if (cancelled || !desk.ok) return
+      const data = (await desk.json()) as Desk
+      if (data.username) navigate(`/${data.username}`, { replace: true })
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [navigate])
+
+  async function signIn(event: React.FormEvent) {
+    event.preventDefault()
+    const name = username.trim().toLowerCase()
+    setBusy(true)
+    setError("")
+    const response = await fetch("/api/client-login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: name, code }),
+    })
+    setBusy(false)
+    if (!response.ok) {
+      setError("That username or code is not correct. / Ese usuario o código no es correcto.")
+      return
+    }
+    navigate(`/${name}`)
+  }
+
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-4 py-8 sm:px-6 sm:py-12">
-      <div className="app-card app-card-accent p-5 sm:p-8">
-        <BrandHeader />
-      </div>
-      <ApplicationForm />
+    <main className="mx-auto flex min-h-full w-full max-w-md flex-1 flex-col justify-center px-4 py-16">
+      <form onSubmit={(event) => void signIn(event)} className="app-card app-card-accent space-y-5 p-7">
+        <BrandHeader compact />
+        <div>
+          <h1 className="text-xl font-semibold">Sign in / Entrar</h1>
+          <p className="mt-1 text-sm text-ink/65">
+            Client username and code. / Usuario y código del cliente.
+          </p>
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="client-username">Username / Usuario</Label>
+          <Input
+            id="client-username"
+            autoComplete="username"
+            className="h-11 bg-white"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="client-code">Code / Código</Label>
+          <Input
+            id="client-code"
+            type="password"
+            autoComplete="current-password"
+            className="h-11 bg-white"
+            value={code}
+            onChange={(event) => setCode(event.target.value)}
+          />
+        </div>
+        {error ? (
+          <p className="text-sm text-required" role="alert">
+            {error}
+          </p>
+        ) : null}
+        <Button type="submit" disabled={busy} className="w-full">
+          {busy ? "Checking…" : "Sign in / Entrar"}
+        </Button>
+        <p className="text-center text-sm text-ink/65">
+          <Link className="underline-offset-2 hover:underline" to="/admin/login">
+            Staff / Personal
+          </Link>
+        </p>
+      </form>
     </main>
   )
 }

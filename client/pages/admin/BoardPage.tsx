@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Link, useNavigate, useSearchParams } from "react-router-dom"
+import { useNavigate, useSearchParams } from "react-router-dom"
 
 import { ApplicationsBoard } from "@/components/applications-board"
 import { BrandHeader } from "@/components/brand-header"
@@ -56,9 +56,6 @@ export function BoardPage() {
               Download CSV
             </Button>
           </a>
-          <Link to="/">
-            <Button variant="outline">View public form</Button>
-          </Link>
         </div>
       </div>
       {error ? (

@@ -39,10 +39,10 @@ npm run dev
 
 Copy `server/.env.example` to `server/.env` and set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` there. Add one `CLIENT_LOGIN_` line per client, shaped as `username:code`. Git does not take `server/.env`.
 
-A client signs in at `/username` and sets the spreadsheet link, the tab that receives applications, the tab to read, and the web app link. The public form for that client is `/username/form`. The staff office stays at `/admin`.
+The main page is the client sign-in. After the username and code, the client sets the spreadsheet link, the tab that receives applications, the tab to read, and the web app link. The public form for that client is `/username/form`. The staff office stays at `/admin`.
 
-- Formulario (client): http://127.0.0.1:43211
-- Servidor de staff: http://127.0.0.1:43211/server
+- Sign in: http://127.0.0.1:43211
+- Staff: http://127.0.0.1:43211/admin
 
 ## Railway
 
