@@ -1,5 +1,7 @@
 import { existsSync } from "node:fs"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 
-const envFile = path.join(process.cwd(), "server", ".env")
+const serverDir = path.dirname(fileURLToPath(import.meta.url))
+const envFile = path.join(serverDir, ".env")
 if (existsSync(envFile)) process.loadEnvFile(envFile)

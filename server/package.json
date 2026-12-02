@@ -1,0 +1,11 @@
+{
+  "name": "openficha-server",
+  "private": true,
+  "version": "0.1.0",
+  "description": "API and staff login",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

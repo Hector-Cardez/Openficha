@@ -1,0 +1,11 @@
+{
+  "name": "openficha-client",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Public form",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config ../vite.config.ts",
+    "build": "vite build --config ../vite.config.ts"
+  }
+}

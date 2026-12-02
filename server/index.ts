@@ -3,6 +3,7 @@ import "./env"
 import { existsSync } from "node:fs"
 import { createServer, type Server } from "node:http"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 
 import cookieParser from "cookie-parser"
 import express from "express"
@@ -11,7 +12,8 @@ import { listAllApplications } from "./applications"
 import { registerApi } from "./api/index"
 import { syncLiveSpreadsheet } from "./spreadsheet"
 
-const root = process.cwd()
+const serverDir = path.dirname(fileURLToPath(import.meta.url))
+const root = path.resolve(serverDir, "..")
 
 function listenPort() {
   const raw = process.env.PORT
@@ -35,10 +37,12 @@ async function start() {
   const production = process.env.NODE_ENV === "production"
 
   if (production) {
-    const dist = path.join(root, "dist")
+    const dist = path.join(root, "client", "dist")
     const indexHtml = path.join(dist, "index.html")
     if (!existsSync(indexHtml)) {
-      throw new Error("Missing dist/index.html. Run npm run build before npm start.")
+      throw new Error(
+        "Missing client/dist/index.html. The client folder has to be in this deploy. On Railway set the root directory to / and run npm run build.",
+      )
     }
     app.use(express.static(dist))
     app.get(/.*/, (req, res) => {

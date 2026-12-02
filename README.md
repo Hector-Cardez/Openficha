@@ -1,8 +1,20 @@
 # Openficha
 
-Open ficha deployment one.
+```
+client/     the public form
+server/     the API and the staff login
+```
 
-The public form stays in `client/`. The API stays in `server/`. One web app serves both, the same way Listaca does. Keys live in `server/.env`, which git does not take.
+One process serves both, the same way Listaca does. From the repository root:
+
+```bash
+npm install
+npm start
+```
+
+`npm start` runs `node server/server.js`. Keys live in `server/.env`, which git does not take.
+
+On Railway, set the root directory to `/`. If it is set to `server`, only that folder is uploaded and `client/` is left out.
 
 Formulario público y el servidor que guarda las postulaciones.
 
@@ -32,7 +44,7 @@ Copy `server/.env.example` to `server/.env` and set `ADMIN_PASSWORD` and `ADMIN_
 
 ## Railway
 
-The service builds with the Dockerfile and starts with `npm start`. It listens on the `PORT` Railway provides.
+Leave the root directory as `/`, then the start command `node server/server.js` serves `client/` and `server/` together. It listens on the `PORT` Railway provides.
 
 Set these on the service. Do not commit them.
 
