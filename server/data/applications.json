@@ -1,0 +1,44 @@
+[
+  {
+    "firstName": "Ana",
+    "lastName": "Ruiz",
+    "email": "ana@example.com",
+    "phone_country": "US",
+    "phone_e164": "+15125550199",
+    "phone_has_whatsapp": true,
+    "legalStatus": "work_permit",
+    "residenceCountry": "US",
+    "residenceStateCode": "TX",
+    "residenceStateName": "Texas",
+    "residenceCity": "Houston",
+    "residenceCityValidated": true,
+    "travel100": "yes",
+    "ownVehicle": "yes",
+    "availability": "immediately",
+    "languages": [
+      "english",
+      "spanish"
+    ],
+    "industries": [
+      "solar"
+    ],
+    "priorPwf": "no",
+    "priorPwfDetails": "",
+    "solarYears": "one_to_two",
+    "crewLead": "no",
+    "foreman": "no",
+    "certifications": [
+      "osha_10"
+    ],
+    "tasks": [
+      "module_install"
+    ],
+    "violations": "no",
+    "violationDetails": "",
+    "prayer": "no",
+    "hourlyRate": "$28",
+    "id": "04a5a5d9-721d-4d09-8eab-32bcd5230ab4",
+    "reference": "OF-260922-L2B6",
+    "createdAt": "2026-09-22T22:20:57.464Z"
+  }
+]
