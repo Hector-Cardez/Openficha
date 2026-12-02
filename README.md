@@ -25,9 +25,23 @@ npm install
 npm run dev
 ```
 
+Copy `server/.env.example` to `server/.env` and set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` there. Git does not take `server/.env`.
+
 - Formulario (client): http://127.0.0.1:43211
 - Servidor de staff: http://127.0.0.1:43211/server
-- Staff password: set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` in `server/.env`
+
+## Railway
+
+The service builds with the Dockerfile and starts with `npm start`. It listens on the `PORT` Railway provides.
+
+Set these on the service. Do not commit them.
+
+- `ADMIN_PASSWORD`
+- `ADMIN_SESSION_SECRET`
+
+`SHEETS_WEBHOOK_URL`, `BILLING_SECRET`, and `MONTHLY_PRICE_USD` are optional. The staff board can hold the client's spreadsheet link. There is no card payment setup.
+
+To keep applications after a redeploy, attach a volume. Railway sets `RAILWAY_VOLUME_MOUNT_PATH` for that folder.
 
 ## Client spreadsheet
 

@@ -1,7 +1,11 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 
-const filePath = path.join(process.cwd(), "server", "data", "sheets-config.json")
+import { dataPath } from "./data-dir"
+
+function configFile() {
+  return dataPath("sheets-config.json")
+}
 
 export const DEFAULT_INSERT_SHEET = "Candidates"
 export const DEFAULT_READ_SHEET = "Candidates"
@@ -67,7 +71,7 @@ export function parseSheetTab(input: string, fallback: string): { ok: true; name
 export async function getSheetsConfig(): Promise<SheetsConfig> {
   const empty = emptySheetsConfig()
   try {
-    const parsed = JSON.parse(await readFile(filePath, "utf8")) as Partial<SheetsConfig>
+    const parsed = JSON.parse(await readFile(configFile(), "utf8")) as Partial<SheetsConfig>
     const insert = parseSheetTab(parsed.insertSheet ?? "", empty.insertSheet)
     const read = parseSheetTab(parsed.readSheet ?? "", empty.readSheet)
     return {
@@ -82,7 +86,7 @@ export async function getSheetsConfig(): Promise<SheetsConfig> {
 }
 
 export async function saveSheetsConfig(input: SheetsConfig) {
-  await mkdir(path.dirname(filePath), { recursive: true })
-  await writeFile(filePath, JSON.stringify(input, null, 2), "utf8")
+  await mkdir(path.dirname(configFile()), { recursive: true })
+  await writeFile(configFile(), JSON.stringify(input, null, 2), "utf8")
   return input
 }

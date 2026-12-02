@@ -2,6 +2,8 @@ import { timingSafeEqual } from "node:crypto"
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 
+import { dataPath } from "./data-dir"
+
 export const TRIAL_DAYS = 14
 export const DEFAULT_MONTHLY_PRICE_USD = 79
 
@@ -21,7 +23,9 @@ export type SubscriptionView = {
   billingSecretRequired: boolean
 }
 
-const filePath = path.join(process.cwd(), "server", "data", "subscription.json")
+function subscriptionFile() {
+  return dataPath("subscription.json")
+}
 
 export function monthlyPriceUsd(raw = process.env.MONTHLY_PRICE_USD) {
   const price = Number(raw ?? DEFAULT_MONTHLY_PRICE_USD)
@@ -74,7 +78,7 @@ export function sheetPausedMessage(view: SubscriptionView) {
 
 async function readRecord(now: Date): Promise<SubscriptionRecord> {
   try {
-    const parsed = JSON.parse(await readFile(filePath, "utf8")) as Partial<SubscriptionRecord>
+    const parsed = JSON.parse(await readFile(subscriptionFile(), "utf8")) as Partial<SubscriptionRecord>
     return {
       trialStartedAt: parsed.trialStartedAt || now.toISOString(),
       paidThrough: typeof parsed.paidThrough === "string" ? parsed.paidThrough : "",
@@ -86,8 +90,8 @@ async function readRecord(now: Date): Promise<SubscriptionRecord> {
       paidThrough: "",
       payerEmail: "",
     }
-    await mkdir(path.dirname(filePath), { recursive: true })
-    await writeFile(filePath, JSON.stringify(created, null, 2), "utf8")
+    await mkdir(path.dirname(subscriptionFile()), { recursive: true })
+    await writeFile(subscriptionFile(), JSON.stringify(created, null, 2), "utf8")
     return created
   }
 }
@@ -125,7 +129,7 @@ export async function updateSubscription(
     paidThrough,
     payerEmail,
   }
-  await mkdir(path.dirname(filePath), { recursive: true })
-  await writeFile(filePath, JSON.stringify(next, null, 2), "utf8")
+  await mkdir(path.dirname(subscriptionFile()), { recursive: true })
+  await writeFile(subscriptionFile(), JSON.stringify(next, null, 2), "utf8")
   return { ok: true as const, subscription: evaluateSubscription(next, now) }
 }

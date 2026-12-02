@@ -1,6 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 
+import { dataPath } from "./data-dir"
+
 import ExcelJS from "exceljs"
 
 import type { StoredApplication } from "./applications"
@@ -15,8 +17,13 @@ import {
   YES_NO,
 } from "./copy"
 
-export const LIVE_CSV = path.join(process.cwd(), "server", "data", "candidates.csv")
-export const LIVE_XLSX = path.join(process.cwd(), "server", "data", "candidates.xlsx")
+function liveCsvPath() {
+  return dataPath("candidates.csv")
+}
+
+function liveXlsxPath() {
+  return dataPath("candidates.xlsx")
+}
 
 function shortLabel(label: string) {
   return label.split(" / ")[0]
@@ -189,9 +196,10 @@ export async function toXlsxBuffer(rows: StoredApplication[]) {
 }
 
 export async function syncLiveSpreadsheet(rows: StoredApplication[]) {
-  await mkdir(path.dirname(LIVE_CSV), { recursive: true })
-  await writeFile(LIVE_CSV, toCsv(rows), "utf8")
-  await writeFile(LIVE_XLSX, await toXlsxBuffer(rows))
+  const csvPath = liveCsvPath()
+  await mkdir(path.dirname(csvPath), { recursive: true })
+  await writeFile(csvPath, toCsv(rows), "utf8")
+  await writeFile(liveXlsxPath(), await toXlsxBuffer(rows))
 }
 
 /** Sends the candidate row. Document notes stay out of this payload so the sheet headers stay valid. */

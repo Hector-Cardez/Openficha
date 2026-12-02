@@ -1,0 +1,7 @@
+node_modules
+dist
+.git
+server/.env
+**/.env
+server/data/sheets-config.json
+server/data/subscription.json

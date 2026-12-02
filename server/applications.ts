@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto"
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 
+import { dataPath } from "./data-dir"
+
 import { mergeSheetRecords } from "./sheet-sync"
 import { pushToLiveSheet, syncLiveSpreadsheet } from "./spreadsheet"
 import {
@@ -53,11 +55,13 @@ export type StoredApplication = {
   staffDocuments?: string
 }
 
-const filePath = path.join(process.cwd(), "server", "data", "applications.json")
+function applicationsFile() {
+  return dataPath("applications.json")
+}
 
 async function readAll(): Promise<StoredApplication[]> {
   try {
-    const raw = await readFile(filePath, "utf8")
+    const raw = await readFile(applicationsFile(), "utf8")
     const parsed = JSON.parse(raw) as StoredApplication[]
     return Array.isArray(parsed) ? parsed : []
   } catch {
@@ -66,6 +70,7 @@ async function readAll(): Promise<StoredApplication[]> {
 }
 
 async function writeAll(rows: StoredApplication[]) {
+  const filePath = applicationsFile()
   await mkdir(path.dirname(filePath), { recursive: true })
   await writeFile(filePath, JSON.stringify(rows, null, 2), "utf8")
   await syncLiveSpreadsheet(rows)

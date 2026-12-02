@@ -31,13 +31,18 @@ export function createAdminSession(res: Response) {
   res.cookie(COOKIE, `${issued}.${sign(issued)}`, {
     httpOnly: true,
     sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: 12 * 60 * 60 * 1000,
   })
 }
 
 export function clearAdminSession(res: Response) {
-  res.clearCookie(COOKIE, { path: "/" })
+  res.clearCookie(COOKIE, {
+    path: "/",
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+  })
 }
 
 export function isAdminAuthed(req: Request) {
