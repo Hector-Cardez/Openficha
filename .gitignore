@@ -21,6 +21,7 @@ node_modules
 /build
 /dist
 /client/dist
+/api/_bundle.js
 
 # misc
 .DS_Store

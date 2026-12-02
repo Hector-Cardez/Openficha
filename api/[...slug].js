@@ -1,4 +1,4 @@
-export { default } from "../../server/vercel"
+export { default } from "./_bundle.js"
 
 export const config = {
   runtime: "nodejs",
