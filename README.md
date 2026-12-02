@@ -37,7 +37,9 @@ npm install
 npm run dev
 ```
 
-Copy `server/.env.example` to `server/.env` and set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` there. Git does not take `server/.env`.
+Copy `server/.env.example` to `server/.env` and set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` there. Add one `CLIENT_LOGIN_` line per client, shaped as `username:code`. Git does not take `server/.env`.
+
+A client signs in at `/username` and sets the spreadsheet link, the tab that receives applications, the tab to read, and the web app link. The public form for that client is `/username/form`. The staff office stays at `/admin`.
 
 - Formulario (client): http://127.0.0.1:43211
 - Servidor de staff: http://127.0.0.1:43211/server
@@ -50,6 +52,7 @@ Set these on the service. Do not commit them.
 
 - `ADMIN_PASSWORD`
 - `ADMIN_SESSION_SECRET`
+- `CLIENT_LOGIN_1` and `CLIENT_LOGIN_2`, each shaped as `username:code`
 
 `SHEETS_WEBHOOK_URL`, `BILLING_SECRET`, and `MONTHLY_PRICE_USD` are optional. The staff board can hold the client's spreadsheet link. There is no card payment setup.
 

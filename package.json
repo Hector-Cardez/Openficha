@@ -11,7 +11,7 @@
     "dev": "tsx server/index.ts",
     "build": "vite build",
     "start": "node server/server.js",
-    "test": "tsx --test server/phone.test.ts server/work-history.test.ts server/spreadsheet.test.ts server/sheet-filter.test.ts server/staff-board.test.ts server/billing.test.ts server/sheets-config.test.ts server/sheet-sync.test.ts"
+    "test": "tsx --test server/phone.test.ts server/work-history.test.ts server/spreadsheet.test.ts server/sheet-filter.test.ts server/staff-board.test.ts server/billing.test.ts server/sheets-config.test.ts server/sheet-sync.test.ts server/clients.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

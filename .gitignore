@@ -52,3 +52,4 @@ yarn-error.log*
 # staff-saved Google webhook and this workspace's subscription
 /server/data/sheets-config.json
 /server/data/subscription.json
+/server/data/client-links.json

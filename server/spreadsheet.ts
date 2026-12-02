@@ -6,6 +6,7 @@ import { dataPath } from "./data-dir"
 import ExcelJS from "exceljs"
 
 import type { StoredApplication } from "./applications"
+import type { SheetsConfig } from "./sheets-config"
 import {
   AVAILABILITY,
   CERTIFICATIONS,
@@ -203,8 +204,8 @@ export async function syncLiveSpreadsheet(rows: StoredApplication[]) {
 }
 
 /** Sends the candidate row. Document notes stay out of this payload so the sheet headers stay valid. */
-export async function pushToLiveSheet(row: StoredApplication) {
-  const result = await postToClientSheet({ ...flattenApplication(row), action: "upsert" })
+export async function pushToLiveSheet(row: StoredApplication, config?: SheetsConfig) {
+  const result = await postToClientSheet({ ...flattenApplication(row), action: "upsert" }, config)
   if (!result.ok) return result
   if (result.data.ok === false) {
     return { ok: false as const, error: String(result.data.error || "The spreadsheet rejected the row.") }
@@ -212,8 +213,8 @@ export async function pushToLiveSheet(row: StoredApplication) {
   return { ok: true as const }
 }
 
-export async function listClientSheet() {
-  const result = await postToClientSheet({ action: "list" })
+export async function listClientSheet(config?: SheetsConfig) {
+  const result = await postToClientSheet({ action: "list" }, config)
   if (!result.ok) return result
   if (result.data.ok === false) {
     return { ok: false as const, error: String(result.data.error || "Could not read the spreadsheet.") }
@@ -224,22 +225,26 @@ export async function listClientSheet() {
   return { ok: true as const, rows }
 }
 
-async function postToClientSheet(body: Record<string, unknown>) {
+export function withSheetTarget(body: Record<string, unknown>, config: SheetsConfig) {
+  return {
+    ...body,
+    spreadsheetId: config.spreadsheetId,
+    insertSheet: config.insertSheet,
+    readSheet: config.readSheet,
+  }
+}
+
+async function postToClientSheet(body: Record<string, unknown>, config?: SheetsConfig) {
   const { getSubscription, sheetPausedMessage } = await import("./billing")
   const { getSheetsConfig } = await import("./sheets-config")
   const subscription = await getSubscription()
   if (!subscription.sheetEnabled) return { ok: false as const, error: sheetPausedMessage(subscription) }
-  const config = await getSheetsConfig()
-  const url = config.webhookUrl || process.env.SHEETS_WEBHOOK_URL || ""
+  const target = config ?? (await getSheetsConfig())
+  const url = target.webhookUrl || (config ? "" : process.env.SHEETS_WEBHOOK_URL || "")
   if (!url) return { ok: false as const, error: "Paste the client's web app link first." }
-  if (!config.spreadsheetId) return { ok: false as const, error: "Paste the client's spreadsheet link first." }
+  if (!target.spreadsheetId) return { ok: false as const, error: "Paste the client's spreadsheet link first." }
   try {
-    const data = await readWebApp(url, {
-      ...body,
-      spreadsheetId: config.spreadsheetId,
-      insertSheet: config.insertSheet,
-      readSheet: config.readSheet,
-    })
+    const data = await readWebApp(url, withSheetTarget(body, target))
     return { ok: true as const, data }
   } catch (error) {
     const message = error instanceof Error ? error.message : "Could not reach the client's spreadsheet."

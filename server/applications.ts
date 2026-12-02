@@ -4,6 +4,7 @@ import path from "node:path"
 
 import { dataPath } from "./data-dir"
 
+import { getClientLinks } from "./client-links"
 import { mergeSheetRecords } from "./sheet-sync"
 import { pushToLiveSheet, syncLiveSpreadsheet } from "./spreadsheet"
 import {
@@ -84,6 +85,7 @@ function referenceCode() {
 
 export async function createApplication(
   payload: Omit<StoredApplication, "id" | "reference" | "createdAt">,
+  clientUsername?: string,
 ): Promise<StoredApplication> {
   const rows = await readAll()
   const record: StoredApplication = {
@@ -94,7 +96,12 @@ export async function createApplication(
   }
   rows.unshift(record)
   await writeAll(rows)
-  void pushToLiveSheet(record)
+  if (clientUsername) {
+    const links = await getClientLinks(clientUsername)
+    void pushToLiveSheet(record, links)
+  } else {
+    void pushToLiveSheet(record)
+  }
   return record
 }
 

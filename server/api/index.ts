@@ -10,6 +10,7 @@ import { postApplication } from "./applications"
 import { getCities } from "./cities"
 import { downloadCsv, downloadXlsx } from "./export"
 import { getSheetScript, getSheets, pullSheets, saveBilling, saveSheets, testSheets } from "./sheets"
+import { getClientAccount, getClientDesk, postClientLogin, postClientLogout, saveClientDesk } from "./client"
 import { postLogin } from "./login"
 import { postLogout } from "./logout"
 import { getStates } from "./states"
@@ -22,6 +23,15 @@ export function registerApi(app: Express) {
   app.get("/api/cities", getCities)
   app.post("/api/login", postLogin)
   app.post("/api/logout", postLogout)
+  app.get("/api/client-account/:username", getClientAccount)
+  app.post("/api/client-login", postClientLogin)
+  app.post("/api/client-logout", postClientLogout)
+  app.get("/api/client-desk", (req, res, next) => {
+    void getClientDesk(req, res).catch(next)
+  })
+  app.post("/api/client-desk", (req, res, next) => {
+    void saveClientDesk(req, res).catch(next)
+  })
   app.get("/api/admin-applications", (req, res, next) => {
     void listAdminApplications(req, res).catch(next)
   })

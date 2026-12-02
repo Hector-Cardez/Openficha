@@ -91,8 +91,9 @@ const empty: FormValues = {
 
 type Errors = Partial<Record<keyof FormValues | "form", string>>
 
-export function ApplicationForm() {
+export function ApplicationForm({ clientUsername = "" }: { clientUsername?: string }) {
   const navigate = useNavigate()
+  const draftKey = clientUsername ? `openficha-draft-${clientUsername}` : DRAFT_KEY
   const [values, setValues] = useState<FormValues>(empty)
   const [errors, setErrors] = useState<Errors>({})
   const [confirmWhatsapp, setConfirmWhatsapp] = useState(false)
@@ -103,7 +104,7 @@ export function ApplicationForm() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       try {
-        const raw = localStorage.getItem(DRAFT_KEY)
+        const raw = localStorage.getItem(draftKey)
         if (raw) {
           const draft = { ...empty, ...JSON.parse(raw) } as FormValues
           draft.phone_national = formatNational(draft.phone_country, draft.phone_national)
@@ -196,7 +197,7 @@ export function ApplicationForm() {
   }, [values])
 
   function saveDraft() {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(values))
+    localStorage.setItem(draftKey, JSON.stringify(values))
     setDraftNote(COPY.actions.draftSaved)
     setDirty(false)
   }
@@ -221,7 +222,7 @@ export function ApplicationForm() {
     const response = await fetch("/api/applications", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(parsed.data),
+      body: JSON.stringify(clientUsername ? { ...parsed.data, client: clientUsername } : parsed.data),
     })
     const data = (await response.json()) as {
       reference?: string
@@ -238,9 +239,11 @@ export function ApplicationForm() {
       return
     }
 
-    localStorage.removeItem(DRAFT_KEY)
+    localStorage.removeItem(draftKey)
     setDirty(false)
-    navigate(`/gracias?ref=${encodeURIComponent(data.reference ?? "")}`)
+    const ref = encodeURIComponent(data.reference ?? "")
+    const back = clientUsername ? `&client=${encodeURIComponent(clientUsername)}` : ""
+    navigate(`/gracias?ref=${ref}${back}`)
   }
 
   return (
@@ -528,7 +531,7 @@ export function ApplicationForm() {
             type="button"
             variant="ghost"
             onClick={() => {
-              localStorage.removeItem(DRAFT_KEY)
+              localStorage.removeItem(draftKey)
               setValues(empty)
               setDirty(false)
               setDraftNote("")
