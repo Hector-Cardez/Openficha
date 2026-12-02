@@ -30,7 +30,7 @@ function CandidateCard({ row }: { row: StoredApplication }) {
       </p>
       <p>
         <span className="text-ink/50">History · </span>
-        {row.priorPwf === "yes" ? formatTenure(row.priorPwfYears ?? 0, row.priorPwfMonths ?? 0) : "New"}
+        {row.priorWork === "yes" ? formatTenure(row.priorWorkYears ?? 0, row.priorWorkMonths ?? 0) : "New"}
         {row.staffDocuments ? <span className="text-ink/55"> · Document note</span> : null}
       </p>
     </div>
@@ -134,7 +134,7 @@ export function ApplicationsBoard({
                       {row.residenceCity}, {row.residenceStateName}
                     </td>
                     <td className="px-4 py-3">
-                      {row.priorPwf === "yes" ? formatTenure(row.priorPwfYears ?? 0, row.priorPwfMonths ?? 0) : "New"}
+                      {row.priorWork === "yes" ? formatTenure(row.priorWorkYears ?? 0, row.priorWorkMonths ?? 0) : "New"}
                       {row.staffDocuments ? <div className="text-xs text-ink/55">Document note</div> : null}
                     </td>
                   </tr>

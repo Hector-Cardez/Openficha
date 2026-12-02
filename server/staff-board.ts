@@ -11,7 +11,7 @@ export type StaffListFilters = {
   query?: string
   whatsapp?: "yes" | "no" | ""
   city?: string
-  priorPwf?: "yes" | "no" | ""
+  priorWork?: "yes" | "no" | ""
   languages?: string[]
   languagesMode?: string
   industries?: string[]
@@ -26,7 +26,7 @@ export type StaffBoardQuery = {
   q: string
   city: string
   whatsapp: string
-  priorPwf: string
+  priorWork: string
   languages: string[]
   languagesMode: ChoiceMode
   industries: string[]
@@ -55,7 +55,7 @@ export function emptyStaffQuery(): StaffBoardQuery {
     q: "",
     city: "",
     whatsapp: "",
-    priorPwf: "",
+    priorWork: "",
     languages: [],
     languagesMode: "any",
     industries: [],
@@ -95,7 +95,7 @@ export function staffQueryFromSearch(params: URLSearchParams): StaffBoardQuery {
     q: params.get("q") ?? "",
     city: params.get("city") ?? "",
     whatsapp: params.get("whatsapp") ?? "",
-    priorPwf: params.get("priorPwf") ?? "",
+    priorWork: params.get("priorWork") ?? "",
     languages: readList(params, "languages"),
     languagesMode: readMode(params, "languagesMode"),
     industries,
@@ -112,7 +112,7 @@ export function staffQueryToSearch(query: StaffBoardQuery): URLSearchParams {
   if (query.q.trim()) params.set("q", query.q.trim())
   if (query.city.trim()) params.set("city", query.city.trim())
   if (query.whatsapp === "yes" || query.whatsapp === "no") params.set("whatsapp", query.whatsapp)
-  if (query.priorPwf === "yes" || query.priorPwf === "no") params.set("priorPwf", query.priorPwf)
+  if (query.priorWork === "yes" || query.priorWork === "no") params.set("priorWork", query.priorWork)
   writeGroup(params, "languages", query.languages, query.languagesMode)
   writeGroup(params, "industries", query.industries, query.industriesMode)
   writeGroup(params, "certifications", query.certifications, query.certificationsMode)
@@ -142,7 +142,7 @@ export function staffQueryToFilters(query: StaffBoardQuery): StaffListFilters {
     query: query.q,
     city: query.city,
     whatsapp: query.whatsapp === "yes" || query.whatsapp === "no" ? query.whatsapp : "",
-    priorPwf: query.priorPwf === "yes" || query.priorPwf === "no" ? query.priorPwf : "",
+    priorWork: query.priorWork === "yes" || query.priorWork === "no" ? query.priorWork : "",
     languages: query.languages,
     languagesMode: query.languages.length ? query.languagesMode : "",
     industries: query.industries,
@@ -177,8 +177,8 @@ export function matchesStaffFilters(row: StoredApplication, filters: StaffListFi
   if (filters.whatsapp === "no" && row.phone_has_whatsapp) return false
   const city = filters.city?.trim().toLowerCase() ?? ""
   if (city && !row.residenceCity.toLowerCase().includes(city)) return false
-  if (filters.priorPwf === "yes" && row.priorPwf !== "yes") return false
-  if (filters.priorPwf === "no" && row.priorPwf !== "no") return false
+  if (filters.priorWork === "yes" && row.priorWork !== "yes") return false
+  if (filters.priorWork === "no" && row.priorWork !== "no") return false
   if (!membership(row.languages, filters.languages, filters.languagesMode)) return false
   if (!membership(row.industries, filters.industries, filters.industriesMode)) return false
   if (!membership(row.certifications, filters.certifications, filters.certificationsMode)) return false
@@ -194,9 +194,9 @@ export function matchesStaffFilters(row: StoredApplication, filters: StaffListFi
     row.phone_e164,
     row.residenceCity,
     row.residenceStateName,
-    row.priorPwfDetails,
+    row.priorWorkDetails,
     row.staffDocuments ?? "",
-    ...(row.priorPwfProjects ?? []).map((project) => project.name),
+    ...(row.priorWorkProjects ?? []).map((project) => project.name),
   ]
     .join(" ")
     .toLowerCase()

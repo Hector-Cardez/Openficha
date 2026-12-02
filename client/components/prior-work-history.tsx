@@ -36,18 +36,18 @@ export function PriorWorkHistory({
   return (
     <div className="space-y-4 rounded-lg border border-line bg-white p-4">
       <p className="text-sm font-medium leading-6 text-ink">
-        {COPY.fields.priorPwfDetails}
+        {COPY.fields.priorWorkDetails}
         <span className="text-required" aria-hidden="true">
           {" "}
           *
         </span>
       </p>
-      <p className="text-xs leading-5 text-ink/60">{COPY.fields.priorPwfTimeHint}</p>
+      <p className="text-xs leading-5 text-ink/60">{COPY.fields.priorWorkTimeHint}</p>
 
       <div className="grid grid-cols-2 gap-3">
-        <Field label={COPY.fields.priorPwfYears} htmlFor="priorPwfYears" required error={errors.time}>
+        <Field label={COPY.fields.priorWorkYears} htmlFor="priorWorkYears" required error={errors.time}>
           <Input
-            id="priorPwfYears"
+            id="priorWorkYears"
             inputMode="numeric"
             value={years}
             placeholder="0"
@@ -55,9 +55,9 @@ export function PriorWorkHistory({
             onChange={(event) => onYears(parseCount(event.target.value, 40).text)}
           />
         </Field>
-        <Field label={COPY.fields.priorPwfMonths} htmlFor="priorPwfMonths" required>
+        <Field label={COPY.fields.priorWorkMonths} htmlFor="priorWorkMonths" required>
           <Input
-            id="priorPwfMonths"
+            id="priorWorkMonths"
             inputMode="numeric"
             value={months}
             placeholder="0"
@@ -73,7 +73,7 @@ export function PriorWorkHistory({
             <div>
               {index === 0 ? (
                 <label htmlFor={`prior-project-name-${index}`} className="mb-2 block text-sm font-medium text-ink">
-                  {COPY.fields.priorPwfProjectName}
+                  {COPY.fields.priorWorkProjectName}
                   <span className="text-required"> *</span>
                 </label>
               ) : null}
@@ -88,7 +88,7 @@ export function PriorWorkHistory({
             <div>
               {index === 0 ? (
                 <label htmlFor={`prior-project-year-${index}`} className="mb-2 block text-sm font-medium text-ink">
-                  {COPY.fields.priorPwfProjectYear}
+                  {COPY.fields.priorWorkProjectYear}
                   <span className="text-required"> *</span>
                 </label>
               ) : null}
@@ -109,7 +109,7 @@ export function PriorWorkHistory({
                 className="h-11"
                 onClick={() => onProjects(projects.filter((_, current) => current !== index))}
               >
-                {COPY.fields.priorPwfRemoveProject}
+                {COPY.fields.priorWorkRemoveProject}
               </Button>
             </div>
           </div>
@@ -125,7 +125,7 @@ export function PriorWorkHistory({
             variant="outline"
             onClick={() => onProjects([...projects, { name: "", year: "" }])}
           >
-            {COPY.fields.priorPwfAddProject}
+            {COPY.fields.priorWorkAddProject}
           </Button>
         ) : null}
       </div>

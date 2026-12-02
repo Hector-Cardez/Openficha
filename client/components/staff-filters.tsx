@@ -122,10 +122,10 @@ export function StaffFilters({ filters }: { filters: StaffBoardQuery }) {
           <option value="no">No WhatsApp</option>
         </select>
         <select
-          value={draft.priorPwf}
+          value={draft.priorWork}
           aria-label="Work history"
           className="h-11 rounded-lg border border-input bg-white px-2.5 text-sm md:col-span-2"
-          onChange={(event) => setDraft({ ...draft, priorPwf: event.target.value })}
+          onChange={(event) => setDraft({ ...draft, priorWork: event.target.value })}
         >
           <option value="">Work history: any</option>
           <option value="yes">Worked here before</option>

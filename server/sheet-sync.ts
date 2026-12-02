@@ -134,11 +134,11 @@ function toStored(
   const parsedPhone = parsePhoneNumberFromString(phoneRaw, isCountryCode(countryHint) ? countryHint : "US")
   const phoneCountry = parsedPhone?.country || (isCountryCode(countryHint) ? countryHint : "US")
   const phone = parsedPhone?.number || phoneRaw
-  const prior = keep(record, "Prior work", yesNo(ordinary["Prior work"], "no"), (previous?.priorPwf as "yes" | "no") ?? "no")
-  const years = prior === "yes" ? keep(record, "Years with us", integer(ordinary["Years with us"], 0), previous?.priorPwfYears ?? 0) : 0
-  const months = prior === "yes" ? keep(record, "Months with us", integer(ordinary["Months with us"], 0), previous?.priorPwfMonths ?? 0) : 0
+  const prior = keep(record, "Prior work", yesNo(ordinary["Prior work"], "no"), (previous?.priorWork as "yes" | "no") ?? "no")
+  const years = prior === "yes" ? keep(record, "Years with us", integer(ordinary["Years with us"], 0), previous?.priorWorkYears ?? 0) : 0
+  const months = prior === "yes" ? keep(record, "Months with us", integer(ordinary["Months with us"], 0), previous?.priorWorkMonths ?? 0) : 0
   const projectText = keep(record, "Projects", text(ordinary["Projects"]), "")
-  const projects = prior === "yes" ? (present(record, aliases("Projects")) ? projectsFromSheet(projectText) : previous?.priorPwfProjects ?? []) : []
+  const projects = prior === "yes" ? (present(record, aliases("Projects")) ? projectsFromSheet(projectText) : previous?.priorWorkProjects ?? []) : []
   const selectedOr = (id: keyof typeof CHOICES) => {
     if (!questionPresent(record, id)) return previous?.[id] ?? []
     const ids = selected[id] ?? []
@@ -173,13 +173,13 @@ function toStored(
     ),
     languages: selectedOr("languages"),
     industries: selectedOr("industries"),
-    priorPwf: prior,
-    priorPwfYears: years,
-    priorPwfMonths: months,
-    priorPwfTotalMonths: prior === "yes" ? years * 12 + months : 0,
-    priorPwfProjectCount: projects.length,
-    priorPwfProjects: projects,
-    priorPwfDetails: previous?.priorPwfDetails ?? "",
+    priorWork: prior,
+    priorWorkYears: years,
+    priorWorkMonths: months,
+    priorWorkTotalMonths: prior === "yes" ? years * 12 + months : 0,
+    priorWorkProjectCount: projects.length,
+    priorWorkProjects: projects,
+    priorWorkDetails: previous?.priorWorkDetails ?? "",
     solarYears: keep(
       record,
       "Solar experience",

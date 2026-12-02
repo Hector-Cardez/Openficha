@@ -33,13 +33,13 @@ export type StoredApplication = {
   availability: string
   languages: string[]
   industries: string[]
-  priorPwf: string
-  priorPwfYears?: number
-  priorPwfMonths?: number
-  priorPwfTotalMonths?: number
-  priorPwfProjectCount?: number
-  priorPwfProjects?: { name: string; year: number }[]
-  priorPwfDetails: string
+  priorWork: string
+  priorWorkYears?: number
+  priorWorkMonths?: number
+  priorWorkTotalMonths?: number
+  priorWorkProjectCount?: number
+  priorWorkProjects?: { name: string; year: number }[]
+  priorWorkDetails: string
   solarYears: string
   crewLead: string
   foreman: string
@@ -100,8 +100,8 @@ export async function listApplications(
   if (problem) return { error: problem }
   const rows = await readAll()
   const matched = rows.filter((row) => matchesStaffFilters(row, filters ?? {}))
-  if (filters?.priorPwf === "yes") {
-    matched.sort((a, b) => (b.priorPwfTotalMonths ?? 0) - (a.priorPwfTotalMonths ?? 0))
+  if (filters?.priorWork === "yes") {
+    matched.sort((a, b) => (b.priorWorkTotalMonths ?? 0) - (a.priorWorkTotalMonths ?? 0))
   }
   return { items: matched }
 }

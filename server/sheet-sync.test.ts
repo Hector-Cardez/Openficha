@@ -26,13 +26,13 @@ const sample: StoredApplication = {
   availability: "immediately",
   languages: ["english", "spanish"],
   industries: ["solar"],
-  priorPwf: "yes",
-  priorPwfYears: 2,
-  priorPwfMonths: 3,
-  priorPwfTotalMonths: 27,
-  priorPwfProjectCount: 1,
-  priorPwfProjects: [{ name: "Odessa", year: 2024 }],
-  priorPwfDetails: "kept locally",
+  priorWork: "yes",
+  priorWorkYears: 2,
+  priorWorkMonths: 3,
+  priorWorkTotalMonths: 27,
+  priorWorkProjectCount: 1,
+  priorWorkProjects: [{ name: "Odessa", year: 2024 }],
+  priorWorkDetails: "kept locally",
   solarYears: "one_to_two",
   crewLead: "no",
   foreman: "no",
@@ -73,10 +73,10 @@ test("reading the client tab updates the matching person and keeps staff notes",
   assert.equal(ana.residenceCity, "Houston")
   assert.deepEqual(ana.certifications, ["osha_10"])
   assert.deepEqual(ana.languages, ["english", "spanish"])
-  assert.equal(ana.priorPwfYears, 2)
-  assert.deepEqual(ana.priorPwfProjects, [{ name: "Odessa", year: 2024 }])
+  assert.equal(ana.priorWorkYears, 2)
+  assert.deepEqual(ana.priorWorkProjects, [{ name: "Odessa", year: 2024 }])
   assert.equal(ana.staffDocuments, "OSHA card photo on file")
-  assert.equal(ana.priorPwfDetails, "kept locally")
+  assert.equal(ana.priorWorkDetails, "kept locally")
   const luis = merged.rows.find((row) => row.reference === "OF-LOCAL")
   assert.equal(luis?.staffDocuments, "call Friday")
 })

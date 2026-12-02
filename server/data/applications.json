@@ -22,8 +22,8 @@
     "industries": [
       "solar"
     ],
-    "priorPwf": "no",
-    "priorPwfDetails": "",
+    "priorWork": "no",
+    "priorWorkDetails": "",
     "solarYears": "one_to_two",
     "crewLead": "no",
     "foreman": "no",

@@ -113,12 +113,12 @@ export function flattenApplication(row: StoredApplication): Record<string, strin
     Availability: labelOf(AVAILABILITY, row.availability),
     ...choiceFlags("Language", LANGUAGES, row.languages),
     ...choiceFlags("Industry", INDUSTRIES, row.industries),
-    "Prior work": yesNo(row.priorPwf),
-    "Years with us": row.priorPwf === "yes" ? (row.priorPwfYears ?? 0) : "",
-    "Months with us": row.priorPwf === "yes" ? (row.priorPwfMonths ?? 0) : "",
-    "Months total": row.priorPwf === "yes" ? (row.priorPwfTotalMonths ?? 0) : "",
-    "Project count": row.priorPwf === "yes" ? (row.priorPwfProjectCount ?? 0) : "",
-    "Projects": (row.priorPwfProjects ?? [])
+    "Prior work": yesNo(row.priorWork),
+    "Years with us": row.priorWork === "yes" ? (row.priorWorkYears ?? 0) : "",
+    "Months with us": row.priorWork === "yes" ? (row.priorWorkMonths ?? 0) : "",
+    "Months total": row.priorWork === "yes" ? (row.priorWorkTotalMonths ?? 0) : "",
+    "Project count": row.priorWork === "yes" ? (row.priorWorkProjectCount ?? 0) : "",
+    "Projects": (row.priorWorkProjects ?? [])
       .map((project) => `${project.name} (${project.year})`)
       .join("; "),
     "Solar experience": labelOf(SOLAR_YEARS, row.solarYears),

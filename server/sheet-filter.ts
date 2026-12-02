@@ -129,7 +129,7 @@ export const ORDINARY_FIELDS: readonly { header: string; aliases: string[] }[] =
   { header: "Travel 100%", aliases: ["Travel 100%", COPY.fields.travel] },
   { header: "Own vehicle", aliases: ["Own vehicle", COPY.fields.vehicle] },
   { header: "Availability", aliases: ["Availability", COPY.fields.availability] },
-  { header: "Prior work", aliases: ["Prior work", COPY.fields.priorPwf] },
+  { header: "Prior work", aliases: ["Prior work", COPY.fields.priorWork] },
   { header: "Years with us", aliases: ["Years with us"] },
   { header: "Months with us", aliases: ["Months with us"] },
   { header: "Months total", aliases: ["Months total"] },

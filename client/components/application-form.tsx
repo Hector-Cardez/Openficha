@@ -42,10 +42,10 @@ export type FormValues = {
   availability: string
   languages: string[]
   industries: string[]
-  priorPwf: string
-  priorPwfYears: string
-  priorPwfMonths: string
-  priorPwfProjects: PriorProjectInput[]
+  priorWork: string
+  priorWorkYears: string
+  priorWorkMonths: string
+  priorWorkProjects: PriorProjectInput[]
   solarYears: string
   crewLead: string
   foreman: string
@@ -74,10 +74,10 @@ const empty: FormValues = {
   availability: "",
   languages: [],
   industries: [],
-  priorPwf: "",
-  priorPwfYears: "",
-  priorPwfMonths: "",
-  priorPwfProjects: [{ name: "", year: "" }],
+  priorWork: "",
+  priorWorkYears: "",
+  priorWorkMonths: "",
+  priorWorkProjects: [{ name: "", year: "" }],
   solarYears: "",
   crewLead: "",
   foreman: "",
@@ -107,8 +107,8 @@ export function ApplicationForm() {
         if (raw) {
           const draft = { ...empty, ...JSON.parse(raw) } as FormValues
           draft.phone_national = formatNational(draft.phone_country, draft.phone_national)
-          if (!Array.isArray(draft.priorPwfProjects) || draft.priorPwfProjects.length === 0) {
-            draft.priorPwfProjects = [{ name: "", year: "" }]
+          if (!Array.isArray(draft.priorWorkProjects) || draft.priorWorkProjects.length === 0) {
+            draft.priorWorkProjects = [{ name: "", year: "" }]
           }
           setValues(draft)
         }
@@ -179,10 +179,10 @@ export function ApplicationForm() {
       values.availability,
       values.languages.length,
       values.industries.length,
-      values.priorPwf === "no" ||
-        (values.priorPwf === "yes" &&
-          Number(values.priorPwfYears) * 12 + Number(values.priorPwfMonths) >= 1 &&
-          values.priorPwfProjects.some((project) => project.name.trim() && project.year.trim())),
+      values.priorWork === "no" ||
+        (values.priorWork === "yes" &&
+          Number(values.priorWorkYears) * 12 + Number(values.priorWorkMonths) >= 1 &&
+          values.priorWorkProjects.some((project) => project.name.trim() && project.year.trim())),
       values.solarYears,
       values.crewLead,
       values.foreman,
@@ -386,47 +386,47 @@ export function ApplicationForm() {
       </FormSection>
 
       <FormSection title={COPY.sections.history}>
-        <Field label={COPY.fields.priorPwf} required error={errors.priorPwf}>
+        <Field label={COPY.fields.priorWork} required error={errors.priorWork}>
           <RadioChoices
-            name="priorPwf"
-            value={values.priorPwf}
+            name="priorWork"
+            value={values.priorWork}
             options={YES_NO}
             onChange={(value) => {
               setDirty(true)
               setValues((current) => ({
                 ...current,
-                priorPwf: value,
-                priorPwfYears: value === "yes" ? current.priorPwfYears : "",
-                priorPwfMonths: value === "yes" ? current.priorPwfMonths : "",
-                priorPwfProjects:
+                priorWork: value,
+                priorWorkYears: value === "yes" ? current.priorWorkYears : "",
+                priorWorkMonths: value === "yes" ? current.priorWorkMonths : "",
+                priorWorkProjects:
                   value === "yes"
-                    ? current.priorPwfProjects.length
-                      ? current.priorPwfProjects
+                    ? current.priorWorkProjects.length
+                      ? current.priorWorkProjects
                       : [{ name: "", year: "" }]
                     : [{ name: "", year: "" }],
               }))
               setErrors((current) => {
                 const next = { ...current }
-                delete next.priorPwf
-                delete next.priorPwfYears
-                delete next.priorPwfProjects
+                delete next.priorWork
+                delete next.priorWorkYears
+                delete next.priorWorkProjects
                 return next
               })
             }}
           />
         </Field>
-        {values.priorPwf === "yes" ? (
+        {values.priorWork === "yes" ? (
           <PriorWorkHistory
-            years={values.priorPwfYears}
-            months={values.priorPwfMonths}
-            projects={values.priorPwfProjects}
+            years={values.priorWorkYears}
+            months={values.priorWorkMonths}
+            projects={values.priorWorkProjects}
             errors={{
-              time: errors.priorPwfYears,
-              projects: errors.priorPwfProjects,
+              time: errors.priorWorkYears,
+              projects: errors.priorWorkProjects,
             }}
-            onYears={(value) => update("priorPwfYears", value)}
-            onMonths={(value) => update("priorPwfMonths", value)}
-            onProjects={(value) => update("priorPwfProjects", value)}
+            onYears={(value) => update("priorWorkYears", value)}
+            onMonths={(value) => update("priorWorkMonths", value)}
+            onProjects={(value) => update("priorWorkProjects", value)}
           />
         ) : null}
         <Field label={COPY.fields.solarYears} required error={errors.solarYears}>

@@ -41,10 +41,10 @@ export const applicationInputSchema = z
     availability: z.enum(values(AVAILABILITY)),
     languages: z.array(z.enum(values(LANGUAGES))).min(1, "Select at least one language."),
     industries: z.array(z.enum(values(INDUSTRIES))).min(1, "Select at least one industry."),
-    priorPwf: z.enum(values(YES_NO)),
-    priorPwfYears: z.string().trim().optional().default(""),
-    priorPwfMonths: z.string().trim().optional().default(""),
-    priorPwfProjects: z
+    priorWork: z.enum(values(YES_NO)),
+    priorWorkYears: z.string().trim().optional().default(""),
+    priorWorkMonths: z.string().trim().optional().default(""),
+    priorWorkProjects: z
       .array(
         z.object({
           name: z.string(),
@@ -66,9 +66,9 @@ export const applicationInputSchema = z
     hourlyRate: z.string().trim().optional().default(""),
   })
   .superRefine((value, ctx) => {
-    if (value.priorPwf === "yes") {
-      const years = Number(value.priorPwfYears)
-      const months = Number(value.priorPwfMonths)
+    if (value.priorWork === "yes") {
+      const years = Number(value.priorWorkYears)
+      const months = Number(value.priorWorkMonths)
       if (
         !Number.isInteger(years) ||
         !Number.isInteger(months) ||
@@ -80,32 +80,32 @@ export const applicationInputSchema = z
       ) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          path: ["priorPwfYears"],
+          path: ["priorWorkYears"],
           message: "Enter time with the company as years and months. Minimum is 1 month.",
         })
       }
 
-      const named = value.priorPwfProjects.filter((project) => project.name.trim())
+      const named = value.priorWorkProjects.filter((project) => project.name.trim())
       if (named.length === 0) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          path: ["priorPwfProjects"],
+          path: ["priorWorkProjects"],
           message: "Add at least one project name and year.",
         })
       }
-      if (value.priorPwfProjects.length > PRIOR_PROJECT_LIMIT) {
+      if (value.priorWorkProjects.length > PRIOR_PROJECT_LIMIT) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          path: ["priorPwfProjects"],
+          path: ["priorWorkProjects"],
           message: `List up to ${PRIOR_PROJECT_LIMIT} projects.`,
         })
       }
-      for (const [index, project] of value.priorPwfProjects.entries()) {
+      for (const [index, project] of value.priorWorkProjects.entries()) {
         if (!project.name.trim()) continue
         if (project.name.trim().length < 2) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            path: ["priorPwfProjects", index, "name"],
+            path: ["priorWorkProjects", index, "name"],
             message: "Write the project name.",
           })
         }
@@ -113,7 +113,7 @@ export const applicationInputSchema = z
         if (!Number.isInteger(year) || year < PRIOR_YEAR_MIN || year > PRIOR_YEAR_MAX) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            path: ["priorPwfProjects", index, "year"],
+            path: ["priorWorkProjects", index, "year"],
             message: `Enter a year from ${PRIOR_YEAR_MIN} to ${PRIOR_YEAR_MAX}.`,
           })
         }
@@ -191,20 +191,20 @@ export const applicationInputSchema = z
 export type ApplicationInput = z.infer<typeof applicationInputSchema>
 
 function priorHistoryFromInput(input: ApplicationInput) {
-  if (input.priorPwf !== "yes") {
+  if (input.priorWork !== "yes") {
     return {
-      priorPwfYears: 0,
-      priorPwfMonths: 0,
-      priorPwfTotalMonths: 0,
-      priorPwfProjectCount: 0,
-      priorPwfProjects: [] as { name: string; year: number }[],
-      priorPwfDetails: "",
+      priorWorkYears: 0,
+      priorWorkMonths: 0,
+      priorWorkTotalMonths: 0,
+      priorWorkProjectCount: 0,
+      priorWorkProjects: [] as { name: string; year: number }[],
+      priorWorkDetails: "",
     }
   }
 
-  const years = Number(input.priorPwfYears)
-  const months = Number(input.priorPwfMonths)
-  const projects = input.priorPwfProjects
+  const years = Number(input.priorWorkYears)
+  const months = Number(input.priorWorkMonths)
+  const projects = input.priorWorkProjects
     .filter((project) => project.name.trim())
     .map((project) => ({
       name: project.name.trim(),
@@ -212,12 +212,12 @@ function priorHistoryFromInput(input: ApplicationInput) {
     }))
 
   return {
-    priorPwfYears: years,
-    priorPwfMonths: months,
-    priorPwfTotalMonths: tenureMonths(years, months),
-    priorPwfProjectCount: projects.length,
-    priorPwfProjects: projects,
-    priorPwfDetails: summarizePriorWork(years, months, projects),
+    priorWorkYears: years,
+    priorWorkMonths: months,
+    priorWorkTotalMonths: tenureMonths(years, months),
+    priorWorkProjectCount: projects.length,
+    priorWorkProjects: projects,
+    priorWorkDetails: summarizePriorWork(years, months, projects),
   }
 }
 
@@ -246,7 +246,7 @@ export function toStoredApplication(input: ApplicationInput) {
     availability: input.availability,
     languages: input.languages,
     industries: input.industries,
-    priorPwf: input.priorPwf,
+    priorWork: input.priorWork,
     ...priorHistoryFromInput(input),
     solarYears: input.solarYears,
     crewLead: input.crewLead,

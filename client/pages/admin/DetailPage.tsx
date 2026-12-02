@@ -67,21 +67,21 @@ export function DetailPage() {
         { label: "Availability", value: labelOf(AVAILABILITY, row.availability) },
         { label: "Languages", value: labelsOf(LANGUAGES, row.languages).join(" · ") },
         { label: "Industries", value: labelsOf(INDUSTRIES, row.industries).join(" · ") },
-        { label: "Worked here before", value: labelOf(YES_NO, row.priorPwf) },
+        { label: "Worked here before", value: labelOf(YES_NO, row.priorWork) },
         {
           label: "Time with us",
           value:
-            row.priorPwf === "yes"
-              ? `${formatTenure(row.priorPwfYears ?? 0, row.priorPwfMonths ?? 0)} (${row.priorPwfTotalMonths ?? 0} months)`
+            row.priorWork === "yes"
+              ? `${formatTenure(row.priorWorkYears ?? 0, row.priorWorkMonths ?? 0)} (${row.priorWorkTotalMonths ?? 0} months)`
               : "—",
         },
         {
           label: "Projects",
           value:
-            row.priorPwf === "yes"
-              ? (row.priorPwfProjects ?? [])
+            row.priorWork === "yes"
+              ? (row.priorWorkProjects ?? [])
                   .map((project) => `${project.name} (${project.year})`)
-                  .join(" · ") || row.priorPwfDetails || "—"
+                  .join(" · ") || row.priorWorkDetails || "—"
               : "—",
         },
         { label: "Solar years", value: labelOf(SOLAR_YEARS, row.solarYears) },

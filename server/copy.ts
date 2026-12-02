@@ -137,18 +137,18 @@ export const COPY = {
     languages: "Languages Spoken / ¿Qué idiomas hablas?",
     industries:
       "Do you have professional experience or certifications in any of the following specialized industries? / ¿Tienes experiencia profesional o certificados en algunas de las siguientes industrias?",
-    priorPwf:
+    priorWork:
       "Have you worked for this company before? / ¿Has trabajado para esta empresa antes?",
-    priorPwfDetails:
+    priorWorkDetails:
       "If yes, how much time and which projects? / Si tu respuesta fue sí, ¿por cuánto tiempo y en qué proyectos?",
-    priorPwfYears: "Years / Años",
-    priorPwfMonths: "Months / Meses",
-    priorPwfTimeHint:
+    priorWorkYears: "Years / Años",
+    priorWorkMonths: "Months / Meses",
+    priorWorkTimeHint:
       "Enter full years and leftover months. Less than one month = 0 years, 1 month. / Años completos y meses restantes. Menos de un mes = 0 años, 1 mes.",
-    priorPwfProjectName: "Project name / Nombre del proyecto",
-    priorPwfProjectYear: "Year / Año",
-    priorPwfAddProject: "Add another project / Agregar otro proyecto",
-    priorPwfRemoveProject: "Remove / Quitar",
+    priorWorkProjectName: "Project name / Nombre del proyecto",
+    priorWorkProjectYear: "Year / Año",
+    priorWorkAddProject: "Add another project / Agregar otro proyecto",
+    priorWorkRemoveProject: "Remove / Quitar",
     solarYears: "Years of Solar Experience? / Años de experiencia en Solar",
     crewLead:
       "Have you been a crew lead of more than 10 people on a solar project / ¿Has liderado alguna cuadrilla de más de 10 personas en un proyecto solar?",
