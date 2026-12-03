@@ -12,6 +12,7 @@ export function HomePage() {
   const navigate = useNavigate()
   const [username, setUsername] = useState("")
   const [code, setCode] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState("")
   const [busy, setBusy] = useState(false)
 
@@ -40,7 +41,7 @@ export function HomePage() {
     })
     setBusy(false)
     if (!response.ok) {
-      setError("That username or code is not correct. / Ese usuario o código no es correcto.")
+      setError("That client login or password is not correct. / Ese acceso o contraseña no es correcto.")
       return
     }
     navigate(`/${name}`)
@@ -53,11 +54,11 @@ export function HomePage() {
         <div>
           <h1 className="text-xl font-semibold">Sign in / Entrar</h1>
           <p className="mt-1 text-sm text-ink/65">
-            Client username and code. / Usuario y código del cliente.
+            Client login and password. / Acceso y contraseña del cliente.
           </p>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="client-username">Username / Usuario</Label>
+          <Label htmlFor="client-username">Client login / Acceso del cliente</Label>
           <Input
             id="client-username"
             autoComplete="username"
@@ -67,10 +68,19 @@ export function HomePage() {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="client-code">Code / Código</Label>
+          <div className="flex items-center justify-between gap-3">
+            <Label htmlFor="client-code">Password / Contraseña</Label>
+            <button
+              type="button"
+              className="text-sm text-ink/70 underline-offset-2 hover:underline"
+              onClick={() => setShowPassword((visible) => !visible)}
+            >
+              {showPassword ? "Hide / Ocultar" : "Show / Ver"}
+            </button>
+          </div>
           <Input
             id="client-code"
-            type="password"
+            type={showPassword ? "text" : "password"}
             autoComplete="current-password"
             className="h-11 bg-white"
             value={code}

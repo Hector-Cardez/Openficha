@@ -20,6 +20,7 @@ export function ClientPage() {
   const name = username.toLowerCase()
   const [phase, setPhase] = useState<"loading" | "missing" | "login" | "desk">("loading")
   const [code, setCode] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState("")
   const [note, setNote] = useState("")
   const [busy, setBusy] = useState(false)
@@ -75,12 +76,12 @@ export function ClientPage() {
     const data = (await response.json()) as Desk
     setBusy(false)
     if (!response.ok || data.username !== name) {
-      setError("That code is not correct. / Ese código no es correcto.")
+      setError("That password is not correct. / Esa contraseña no es correcta.")
       return
     }
     const desk = await fetch("/api/client-desk")
     if (!desk.ok) {
-      setError("That code is not correct. / Ese código no es correcto.")
+      setError("That password is not correct. / Esa contraseña no es correcta.")
       return
     }
     const saved = (await desk.json()) as Desk
@@ -153,10 +154,19 @@ export function ClientPage() {
             <p className="mt-1 text-sm text-ink/65">{name}</p>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="client-code">Code / Código</Label>
+            <div className="flex items-center justify-between gap-3">
+              <Label htmlFor="client-code">Password / Contraseña</Label>
+              <button
+                type="button"
+                className="text-sm text-ink/70 underline-offset-2 hover:underline"
+                onClick={() => setShowPassword((visible) => !visible)}
+              >
+                {showPassword ? "Hide / Ocultar" : "Show / Ver"}
+              </button>
+            </div>
             <Input
               id="client-code"
-              type="password"
+              type={showPassword ? "text" : "password"}
               autoComplete="current-password"
               className="h-11 bg-white"
               value={code}
